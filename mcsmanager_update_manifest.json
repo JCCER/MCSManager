@@ -1,0 +1,12 @@
+{
+  "daemon": {
+    "version": "4.19.5",
+    "url": "https://gh-proxy.org/https://github.com/MCSManager/MCSManager/releases/download/v10.22.3/mcsmanager_daemon_update.tar.gz",
+    "notes": "### Fixes:\r\n\r\n- Simplify the Update button tooltip: display only the target version number, without embedding Release Notes.\r\n- Render Release Notes as Markdown inside the update confirmation dialog and sanitize them using a sanitize-html allowlist.\r\n- Improve Release Notes formatting and scrolling: long content scrolls within a fixed area; the dialog is centered and adapts its height to the viewport.\r\n- Fix the issue where the dialog's OK / Cancel buttons are pushed outside the visible viewport on short screens.\r\n- Fix the issue with the default Node startup environment for the App on Windows.\r\n\r\n### 修复\r\n\r\n- 精简更新按钮 Tooltip：只显示目标版本号，不再内嵌 Release Notes。\r\n- 更新确认弹窗内用 Markdown 渲染 Release Notes，并用 `sanitize-html` 白名单过滤。\r\n- 优化 Release Notes 排版与滚动，内容多时在固定区域滚动；弹窗居中、高度随视口自适应。\r\n- 修复矮屏下弹窗“确定/取消”按钮被挤出可视区域的问题。\r\n- 更新 Windows 下 App 默认 Node 启动环境错误问题"
+  },
+  "web": {
+    "version": "10.22.3",
+    "url": "https://gh-proxy.org/https://github.com/MCSManager/MCSManager/releases/download/v10.22.3/mcsmanager_web_update.tar.gz",
+    "notes": "### Fixes:\r\n\r\n- Simplify the Update button tooltip: display only the target version number, without embedding Release Notes.\r\n- Render Release Notes as Markdown inside the update confirmation dialog and sanitize them using a sanitize-html allowlist.\r\n- Improve Release Notes formatting and scrolling: long content scrolls within a fixed area; the dialog is centered and adapts its height to the viewport.\r\n- Fix the issue where the dialog's OK / Cancel buttons are pushed outside the visible viewport on short screens.\r\n- Fix the issue with the default Node startup environment for the App on Windows.\r\n\r\n### 修复\r\n\r\n- 精简更新按钮 Tooltip：只显示目标版本号，不再内嵌 Release Notes。\r\n- 更新确认弹窗内用 Markdown 渲染 Release Notes，并用 `sanitize-html` 白名单过滤。\r\n- 优化 Release Notes 排版与滚动，内容多时在固定区域滚动；弹窗居中、高度随视口自适应。\r\n- 修复矮屏下弹窗“确定/取消”按钮被挤出可视区域的问题。\r\n- 更新 Windows 下 App 默认 Node 启动环境错误问题"
+  }
+}

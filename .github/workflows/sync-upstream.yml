@@ -27,6 +27,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git remote add upstream https://github.com/MCSManager/MCSManager.git
+          git fetch origin master
+          git checkout -B master origin/master
           git fetch upstream master
           git merge upstream/master --no-edit
           git push origin HEAD:master

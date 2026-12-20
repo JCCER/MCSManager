@@ -1,0 +1,57 @@
+name: Update Manifest
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: master-write
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout fork
+        uses: actions/checkout@v4
+
+      - name: Fetch upstream manifest and rewrite download URLs
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --retry-all-errors \
+            -o /tmp/upstream_manifest.json \
+            "https://github.com/MCSManager/MCSManager/releases/latest/download/mcsmanager_update_manifest.json"
+          python3 - <<'PY'
+          import json
+
+          PROXY = "https://gh-proxy.org/"
+          with open("/tmp/upstream_manifest.json", encoding="utf-8") as f:
+              manifest = json.load(f)
+          for entry in manifest.values():
+              if isinstance(entry, dict) and isinstance(entry.get("url"), str):
+                  url = entry["url"]
+                  if url.startswith("https://") and not url.startswith(PROXY):
+                      entry["url"] = PROXY + url
+          with open("/tmp/mcsmanager_update_manifest.json", "w", encoding="utf-8") as f:
+              json.dump(manifest, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          PY
+
+      - name: Commit manifest when changed
+        run: |
+          set -euo pipefail
+          TARGET=mcsmanager_update_manifest.json
+          if [ -f "$TARGET" ] && cmp -s /tmp/mcsmanager_update_manifest.json "$TARGET"; then
+            echo "Manifest is up to date."
+            exit 0
+          fi
+          cp /tmp/mcsmanager_update_manifest.json "$TARGET"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$TARGET"
+          git commit -m "chore: sync MCSManager update manifest"
+          git push
